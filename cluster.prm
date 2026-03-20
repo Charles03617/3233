@@ -1,0 +1,382 @@
+
+      ##############################
+      ##                          ##
+      ##  Force Field Definition  ##
+      ##                          ##
+      ##############################
+
+
+forcefield              AMBER-FF14SB
+
+vdwtype                 LENNARD-JONES
+radiusrule              ARITHMETIC
+radiustype              R-MIN
+radiussize              RADIUS
+epsilonrule             GEOMETRIC
+vdw-14-scale            2.0
+chg-14-scale            1.2
+electric                332.0522173
+dielectric              1.0
+
+
+      #############################
+      ##                         ##
+      ##  Literature References  ##
+      ##                         ##
+      #############################
+
+
+J. A. Maier, C. Martinez, K. Kasavajhala, L. Wickstrom, K. E. House
+and C. Simmerling, ff14SB: Improving the Accuracy of Protein Side Chain
+and Backbone Parameters from ff99SB, J. Chem. Theory Comput., 11, 2696-2713
+(2015)  [Protein ff14SB]
+
+R. Galindo-Murillo, J. C. Robertson, M. Zgarbovic, J. Sponer, M. Otyepka,
+P. Jureska, T. E. Cheatham, Assessing the Current State of Amber Force
+Field Modifications for DNA. J. Chem. Theory Comput., 12, 4114–4127 (2016)
+[DNA OL15]
+
+M. Zgarbova, M. Otyepka, J. Sponer, A. Mladek, P. Banas, T. E. Cheatham,
+P. Jurecka, Refinement of the Cornell et al. Nucleic Acids Force Field
+Based on Reference Quantum Chemical Calculations of Glycosidic Torsion
+Profiles, J. Chem. Theory Comput., 7, 2886–2902 (2011)  [RNA OL3]
+
+Current parameter values are available in the AmberTools package, which
+is downloadable from http://ambermd.org/
+
+
+      #############################
+      ##                         ##
+      ##  Atom Type Definitions  ##
+      ##                         ##
+      #############################
+
+
+   #############################################################################
+   ##                                                                         ##
+   ##  Tinker Atom Class Numbers to Amber Atom Names                          ##
+   ##                                                                         ##
+   ##    1  C       15  CT      29  NA      43  H       57  Rb+      71  CF   ##
+   ##    2  CA      16  CV      30  NB      44  HA      58  Cs+      72  C3   ##
+   ##    3  CB      17  CW      31  NC      45  HC      59  Mg+      73  CY   ##
+   ##    4  CC      18  CX      32  N*      46  HO      60  Ca+      74  CD   ##
+   ##    5  CI      19  C*      33  N2      47  HP      61  Sr+      75  HN   ##
+   ##    6  CJ      20  C1      34  N3      48  HS      62  Ba+               ##
+   ##    7  CK      21  C2      35  O       49  HW      63  F-                ##
+   ##    8  CM      22  C4      36  OH      50  H1      64  Cl-               ##
+   ##    9  CN      23  C5      37  OS      51  H2      65  Br-               ##
+   ##   10  CO      24  C7      38  OW      52  H4      66  I-                ##
+   ##   11  CP      25  C8      39  O2      53  H5      67  Zn+               ##
+   ##   12  CQ      26  2C      40  S       54  Li+     68  N1                ##
+   ##   13  CR      27  3C      41  SH      55  Na+     69  CE                ##
+   ##   14  CS      28  N       42  P       56  K+      70  CG                ##
+   ##                                                                         ##
+   #############################################################################
+
+
+
+
+#tc add atom type
+atom       1020    2    CA    "A1  C1"                      6    12.010    3
+atom       1021    2    CA    "A1  C2"                      6    12.010    3
+atom       1022    2    CA    "A1  C3"                      6    12.010    3
+atom       1023    2    CA    "A1  C4"                      6    12.010    3 
+atom       1024    2    CA    "A1  C5"                      6    12.010    3
+atom       1025    2    CA    "A1  C6"                      6    12.010    3
+atom       1026   44    HA    "A1  H1"                      1     1.008    1
+atom       1027   44    HA    "A1  H2"                      1     1.008    1
+atom       1028   44    HA    "A1  H3"                      1     1.008    1
+atom       1029   44    HA    "A1  H4"                      1     1.008    1
+atom       1030    4    CC    "A1  C7"                      6    12.010    3
+atom       1031   74    CD    "A1  C8"                      6    12.010    3
+atom       1032   29    NA    "A1  N1"                      7    14.010    1
+atom       1033   75    HN    "A1  H5"                      1     1.008    1
+atom       1034   52    H4    "A1  H6"                      1     1.008    1
+atom       1035   44    HA    "A1  H7"                      1     1.008    1
+atom       1036    2    CA    "B1  C1"                      6    12.010    3
+atom       1037    2    CA    "B1  C2"                      6    12.010    3
+atom       1038    2    CA    "B1  C3"                      6    12.010    3
+atom       1039    2    CA    "B1  C4"                      6    12.010    3
+atom       1040    2    CA    "B1  C5"                      6    12.010    3
+atom       1041    2    CA    "B1  C6"                      6    12.010    3
+atom       1042   44    HA    "B1  H1"                      1     1.008    1
+atom       1043   44    HA    "B1  H2"                      1     1.008    1
+atom       1044   44    HA    "B1  H3"                      1     1.008    1
+atom       1045   44    HA    "B1  H4"                      1     1.008    1
+atom       1046    2    CA    "B1  C7"                      6    12.010    3
+atom       1047    2    CA    "B1  C8"                      6    12.010    3
+atom       1048    2    CA    "B1  C9"                      6    12.010    3
+atom       1049   30    NB    "B1  N1"                      7    14.010    1
+atom       1050   52    H4    "B1  H5"                      1     1.008    1
+atom       1051   44    HA    "B1  H6"                      1     1.008    1
+atom       1052   70    CG    "B1  C10"                     6    12.010    3
+atom       1053   68    N1    "B1  N2"                      7    14.010    1
+atom       1054   38    OW                                  8    16.000    1
+atom       1055   49    HW                                  1     1.008    1
+           
+           
+                  
+                        
+                        
+      ################################
+      ##                            ##
+      ##  Van der Waals Parameters  ##
+      ##                            ##
+      ################################
+vdw           2             1.9100     0.0860 
+vdw          44             1.4590     0.0150
+vdw           4             1.9100     0.0860
+vdw          74             1.9100     0.0860
+vdw          29             1.8200     0.1700
+vdw          75             0.6000     0.0157
+vdw          52             1.4100     0.0150
+vdw          30             1.8200     0.1700
+vdw          70             1.9100     0.2100
+vdw          68             1.8200     0.1700
+vdw          38             1.7700     0.1520
+vdw          49             0.0000     0.0000
+
+      ##################################
+      ##                              ##
+      ##  Bond Stretching Parameters  ##
+      ##                              ##
+      ##################################
+
+
+
+
+#tc add bond 
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+             
+
+
+
+
+
+      ################################
+      ##                            ##
+      ##  Angle Bending Parameters  ##
+      ##                            ##
+      ################################
+
+
+#tc add angle 
+angle        20   73   73      62.60     115.83
+angle        20   73    1      64.76     110.87
+angle        73   73    1      71.10      85.16
+angle        73   73   73      69.70      88.44
+angle         1   73   73      71.10      85.16
+angle        73    2    2      63.60     120.64
+angle        68   20   73      58.20     178.19
+angle        73   73    2      61.40     116.81
+angle        73   73   45      44.80     114.76
+angle         2   73   45      46.00     114.53
+angle         2   73   73      61.40     116.81
+angle        45   73   73      44.80     114.76
+angle        37    1   73      67.90     111.21
+angle        35    1   73      63.40     135.23
+angle         1   37   72      63.30     115.98
+angle        70   69   71      66.10     123.13
+angle        70   69    1      64.40     118.42
+angle        71   69    1      63.80     126.41
+angle        71    2    2      64.50     120.82
+angle        68   70   69      59.40     177.97
+angle        69   71    2      63.70     127.52
+angle        69   71   44      49.80     118.22
+angle         2   71   44      47.00     115.13
+angle        37    1   69      70.00     110.93
+angle        35    1   69      68.80     123.20
+angle        37   72   50      50.80     109.78
+angle        50   72   50      39.20     108.46
+angle         2    2    2      66.60     120.02
+angle        37    1   35      75.30     123.25
+angle         2    2   44      48.20     119.88
+angle        44    2    2      48.20     119.88
+
+
+ 
+
+      #####################################
+      ##                                 ##
+      ##  Improper Torsional Parameters  ##
+      ##                                 ##
+      #####################################
+
+
+#tc add imptors
+imptors      37    1   35   69            1.100  180.0  2
+imptors       2   69   71   44            1.100  180.0  2
+imptors       2    2    2   44            1.100  180.0  2
+imptors       1   71   69   70            1.100  180.0  2
+imptors       2    2    2   71            1.100  180.0  2
+imptors       2    2    2    2            1.100  180.0  2
+imptors      37    1   35   73            1.100  180.0  2
+imptors       2    2    2   73            1.100  180.0  2
+imptors      73   35    1   37            1.100  180.0  2
+
+
+
+      ############################
+      ##                        ##
+      ##  Torsional Parameters  ##
+      ##                        ##
+      ############################
+
+
+#tc add torsion
+torsion      72   37    1   73            2.700  180.0  2
+torsion      73   73   20   68            0.000  180.0  2
+torsion       1   73   20   68            0.000  180.0  2       
+torsion      20   73   73    2            0.156  0.000  3 
+torsion      20   73   73   45            0.156  0.000  3       
+torsion      20   73   73   73            0.156  0.000  3       
+torsion       1   73   73    2            0.156  0.000  3       
+torsion       1   73   73   45            0.156  0.000  3       
+torsion       1   73   73   73            0.156  0.000  3       
+torsion      73   73   73    2            0.156  0.000  3       
+torsion      73   73   73   45            0.156  0.000  3       
+torsion      73   73   73   73            0.156  0.000  3       
+torsion      20   73    1   37            0.000  180.0  2
+torsion      20   73    1   35            0.000  180.0  2
+torsion      73   73    1   37            0.000  180.0  2
+torsion      73   73    1   35            0.000  180.0  2                        
+torsion       2    2   73   73            0.000  0.000  0   
+torsion       2    2   73   45            0.000  0.000  0
+torsion      73    2    2   44            3.625  180.0  2
+torsion      73    2    2    2            3.625  180.0  2
+torsion       2    2    2    2            3.625  180.0  2                           
+torsion      71    2    2    2            3.625  180.0  2
+torsion       2    2    2   44            3.625  180.0  2
+torsion      44    2    2   44            3.625  180.0  2
+torsion      72   37    1   35            1.400  180.0  1  2.700  180.0  2
+torsion       1   37   72   50            0.383    0.0  3
+torsion      72   37    1   69            2.700  180.0  2
+torsion      71   69   70   68            0.000  180.0  2
+torsion      70   69    1   37            2.175  180.0  2  
+torsion      70   69    1   35            2.175  180.0  2
+torsion      71   69    1   37            2.175  180.0  2
+torsion      71   69    1   35            2.175  180.0  2
+torsion       1   69   70   68            0.000  180.0  2
+torsion      70   69   71    2            6.650  180.0  2
+torsion      70   69   71   44            6.650  180.0  2
+torsion      71    2    2   44            3.625  180.0  2
+torsion       1   69   71    2            6.650  180.0  2
+torsion       1   69   71   44            6.650  180.0  2
+torsion       2    2   71   69            0.700  180.0  2
+torsion       2    2   71   44            0.700  180.0  2
+
+
+
+      ########################################
+      ##                                    ##
+      ##  Atomic Partial Charge Parameters  ##
+      ##                                    ##
+      ########################################
+
+
+#tc add charge
+charge     1020              -0.303422
+charge     1021              -0.491890
+charge     1022              -0.425551
+charge     1023              -0.123921           
+charge     1024               0.046710           
+charge     1025               0.293235           
+charge     1026              -0.023757           
+charge     1027               0.109770           
+charge     1028               0.688121           
+charge     1029              -0.071172           
+charge     1030               0.139049           
+charge     1031               0.137980           
+charge     1032               0.196545           
+charge     1033              -0.228451           
+charge     1034               0.137007           
+charge     1035              -0.308190           
+charge     1036               0.153243           
+charge     1037              -0.215985           
+charge     1038               0.136930           
+charge     1039              -0.107860     
+charge     1040               0.123221     
+charge     1041              -0.073996     
+charge     1042               0.093289     
+charge     1043               0.093289     
+charge     1044               0.093289     
+charge     1045              -0.108617     
+charge     1046               0.123352     
+charge     1047              -0.222785     
+charge     1048               0.140566      
+charge     1049              -0.303422
+charge     1050              -0.491890
+charge     1051              -0.425551
+charge     1052              -0.123921
+charge     1053               0.046710
+charge     1054               0.293235
+charge     1055              -0.023757
+charge     1056               0.109770
+charge     1057               0.688121
+charge     1058              -0.071172
+charge     1059               0.139049
+charge     1060               0.137980
+charge     1061               0.196545
+charge     1062              -0.228451
+charge     1063               0.137007
+charge     1064              -0.308190
+charge     1065               0.153243
+charge     1066              -0.215985
+charge     1067               0.136930
+charge     1068              -0.107860
+charge     1069               0.123221
+charge     1070              -0.073996
+charge     1071               0.093289
+charge     1072               0.093289
+charge     1073               0.093289
+charge     1074              -0.108617
+charge     1075               0.123352
+charge     1076              -0.222785
+charge     1077               0.140566
+charge     1078              -0.284793
+charge     1079              -0.501357
+charge     1080              -0.448746
+charge     1081              -0.323245
+charge     1082               0.154511
+charge     1083               0.382166
+charge     1084              -0.018655
+charge     1085               0.105083
+charge     1086               0.716321
+charge     1087              -0.135091
+charge     1088               0.157894
+charge     1089               0.175000
+charge     1090               0.165516
+charge     1091              -0.249315
+charge     1092               0.153118
+charge     1093              -0.299436
+charge     1094               0.161674
+charge     1095              -0.216718
+charge     1096               0.137553
+charge     1097              -0.093544
+charge     1098               0.124642
+charge     1099              -0.121215
+charge     1100               0.104632
+charge     1101               0.104632
+charge     1102               0.104632
+charge     1103              -0.116358
+charge     1104               0.127162
+charge     1105              -0.202925
+charge     1106               0.136862
+
+
+

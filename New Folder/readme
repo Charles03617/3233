@@ -1,0 +1,62 @@
+#蛋白pdb处理
+pdb4amber -i 9fyc_sub.pdb -o 9fyc_clean.pdb --dry --nohyd
+
+
+#配体小分子处理
+antechamber -i ligand.pdb -fi pdb -o ligand.mol2 -fo mol2 -c resp
+parmchk2 -i ligand.mol2 -f mol2 -o ligand.frcmod
+
+#LEap模块
+tleap
+source leaprc.protein.ff14SB       # 加载蛋白力场
+source leaprc.gaff                 # 加载配体力场
+source leaprc.water.tip3p          # 加载TIP3P水模型
+
+# 加载配体参数
+loadamberparams 1a.frcmod
+lig1 = loadmol2 1a.mol2
+check lig1
+saveamberparm lig1 1a.prmtop 1a.inpcrd
+
+loadamberparams mtx.frcmod
+lig2 = loadmol2 mtx.mol2
+check lig2
+saveamberparm lig2 mtx.prmtop mtx.inpcrd
+
+
+# 加载蛋白
+pro = loadpdb 9fyc_clean.pdb
+check pro
+saveamberparm pro 9fyc_pro.prmtop 9fyc_pro.inpcrd
+
+
+# 合并为复合物
+com = combine {pro lig1 lig2}
+
+# 保存未加水版本（可选）
+savepdb com complex.pdb
+saveamberparm com complex.prmtop complex.inpcrd
+
+# 加水和加离子
+solvatebox com TIP3PBOX 12.0     # 或 solvateOct COMPLEX TIP3PBOX 10.0
+addionsrand com Na+ 0
+addionsrand com Cl- 0
+
+# 检查系统
+check com
+
+# 保存最终系统
+savepdb COMPLEX complex_solv.pdb
+saveamberparm COMPLEX complex_solv.prmtop complex_solv.inpcrd
+
+quit
+
+
+
+
+#能量极小
+
+mpirun -np 8 /export/home/tangc/software/amber18/bin/pmemd.MPI -O -i minimize_res.in -o minimize_res.out -p complex_solv.prmtop -c complex_solv.inpcrd -r minimize_res.rst -ref complex_solv.inpcrd
+
+mpirun -np 8 /export/home/tangc/software/amber18/bin/pmemd.MPI -O -i minimize_free.in -o minimize_free.out -p complex_solv.prmtop -c minimize_res.rst -r minimize_free.rst
+
